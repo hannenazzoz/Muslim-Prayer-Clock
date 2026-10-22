@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+
+
+    
+    <script src ='https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js'></script>    
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayer Time</title>
+    <style>
+body{
+background-image: url("./photo_2026-04-16_23-00-05.jpg");
+background-size: cover;
+background-repeat: no-repeat;
+    font-family: "Tajawal", sans-serif;
+    /* background:linear-gradient(45deg , #240245, #450400); */
+}
+#cityname {
+    font-size: 100px;
+}
+h1,h2,h3,h4,h5,h6{
+    margin: 0;
+    margin-right: 40px;
+}
+.card{
+    /* width: 12%; */
+    width: 15%;
+    height: 250px;
+    background-color: white;
+font-size: 20px;
+box-shadow: 0px 2px 10px 5px rgb (0,0,0,30%);
+border-radius: 10px;
+}
+.header{
+    background: rgb(33 33 33);
+    color: white;
+    text-align: center;
+  
+}
+.header h1{
+    font-weight: 400;
+      margin-right: 0 !important;
+}
+.body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80%;
+}
+.time
+{
+/* height: 80%; */
+margin: 0 !important;
+font-size: 70px;
+
+}
+.changeCity {
+display:flex;
+justify-content: center;
+align-items: center;
+
+}
+.changeCity select{
+ margin-top: 30px;
+ width: 300px;
+ height: 35px;
+ font-size: 25px;
+font-family: "Tajawal", sans-serif;
+ background:none;
+color: white;
+border-radius: 20px;
+padding:0px 10px;
+}
+.changeCity option {
+    color:black;
+}
+    </style>
+</head>
+<body style="direction: rtl;">
+    <div style="height: 100vh;" >
+        <div style="margin-top: 80px;">
+            <div style ='    color: white;
+'>
+<h1 style="text-align: center; font-size:50px;">{وَالَّذِينَ هُمْ عَلَىٰ صَلَوَاتِهِمْ يُحَافِظُونَ}
+</h1>
+<h1 id="cityname">حُـمص</h1>
+<h6 id="day" style="font-size: 40px;" >الجمعة 24 نوفمبر </h6></div>
+        </div>
+        <hr style="margin: 0px 50px; border-color: #000000c2;">
+    <!-- <h1></h1> -->
+     <div style=" gap:30px;margin-top: 80px; display: flex;">
+        <div class="card">
+<div class="header">
+    <h1>الفجر</h1>
+</div>
+<div class="body">
+<h1 class="time"  id ='fajr-time'>
+ 
+</h1>
+</div>
+        </div>
+          <div class="card">
+<div class="header">
+    <h1>الشروق</h1>
+</div>
+<div class="body">
+<h1 class="time" id="sunrise-time">
+</h1>
+</div>
+</div>
+
+         <div class="card">
+<div class="header">
+    <h1>الظهر</h1>
+</div>
+<div class="body">
+<h1 class="time" id="duhr-time">
+</h1>
+</div>
+        </div>
+         <div class="card">
+<div class="header">
+    <h1>العصر</h1>
+</div>
+<div class="body">
+<h1 class="time" id="asr-time">
+</h1>
+</div>
+        </div>
+         <div class="card">
+<div class="header">
+    <h1>المغرب</h1>
+</div>
+<div class="body">
+<h1 class="time" id="maghrib-time">
+</h1>
+</div>
+        </div>
+         <div class="card">
+<div class="header">
+    <h1>العشاء</h1>
+</div>
+<div class="body">
+<h1 class="time" id="isha-time"></h1>
+</div>
+        </div>
+      </div>
+     <div class="changeCity">
+        <select name="" id="">
+            <option value="">حمص</option>
+            <option value="">حماه</option>
+            <option value="">اللاذقية</option>
+            <option value="">دمشق</option>
+        </select>
+     </div>
+    </div>
+    <script>
+axios.get('https://api.aladhan.com/v1/timingsByCity?city=Homs&country=SY&method=4&school=0').then(function (response) {
+    console.log(response);
+    const timings = response.data.data.timings
+fillTimeFromApi('fajr-time',timings.Fajr);
+fillTimeFromApi('duhr-time',timings.Dhuhr);
+fillTimeFromApi('asr-time',timings.Asr);
+fillTimeFromApi('maghrib-time',timings.Maghrib);
+fillTimeFromApi('isha-time',timings.Isha);
+fillTimeFromApi('sunrise-time',timings.Sunrise);
+const readableday=response.data.data.date.readable;
+const weekday=response.data.data.date.hijri.weekday.ar
+;
+console.log(readableday)
+document.getElementById('day').innerHTML = weekday + ' ' + readableday;
+}).catch(function (error) {console.log('error in ',error);});
+function fillTimeFromApi(id,time) {
+document.getElementById(id).innerHTML = time;
+}
+        </script>
+</body>
+</html>
