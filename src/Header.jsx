@@ -5,7 +5,7 @@ const georgian=date ? date.gregorian: null
     const formatDate = date ? `${hijri.weekday.ar}  ${hijri.day} ${hijri.month.ar} ${hijri.year} | ${georgian.day} ${georgian.month.en} ${georgian.year}` : '';
     return (
         <>
-<h1 style={{ textAlign: 'center', fontSize: '50px' }}>
+<h1 style={{ textAlign: 'center'}}>
      ﴿
  وَالَّذِينَ هُمْ عَلَىٰ صَلَوَاتِهِمْ يُحَافِظُونَ
 ﴾

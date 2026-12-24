@@ -33,13 +33,14 @@ p{
     /* width: 12%; */
     width: 15%;
     height: 250px;
-    background-color: white;
+    background-color: rgba(255 255  255/ 66%);
 font-size: 20px;
-box-shadow: 0px 2px 10px 5px rgb (0,0,0,30%);
+box-shadow: 0px 2px 10px 5px rgb(0,0,0,70%);
 border-radius: 10px;
 }
 .header{
-    background: rgb(33 33 33);
+    background: rgb(65 25 25);
+    backdrop-filter: blur(10px);
     color: white;
     text-align: center;
   
@@ -53,6 +54,7 @@ border-radius: 10px;
     align-items: center;
     justify-content: center;
     height: 80%;
+
 }
 .time
 {
@@ -89,13 +91,19 @@ padding:0px 10px;
     #cityname {
         font-size: 50px;
     }
-    h1,h2,h3,h4,h5,h6{
-        font-size:30px;
+    h1{
+        font-size:24px !important;
+    }
+    h2{
+        font-size:20px !important;
+    }
+    h6{
+        font-size:16px !important;
     }
 
-    .time
+    .time 
     {
-        font-size: 40px;
+        font-size: 30px !important;
     }
     #prayer-cards{
         gap:30px;
